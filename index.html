@@ -4,8 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
+    <main>
+        <header>
+            <h1>Controle de Gastos</h1>
+            <p>Gerencia suas despesas por categoria</p>
+        </header>
+
+        <section aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Adicionar despesa</h2>
+
+            <form id="form-despesa">
+                <div class="campo-formulario">
+                    <label for="valor">Valor da despesa</label>
+                    <input type="number" id="valor" placeholder="Digite um valor" min="0.01" step="0.01" required>
+                </div>
+                
+                <div class="campo-formulario">
+                    <label for="categoria">Categoria</label>
+
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="">Adicionar despesa</button>
+            </form>
+        </section>
+
+        <section aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo">Resumo de gastos</h2>
+
+            <dl>
+                <dt>Alimentação</dt>
+                <dd id="alimentacao">R$ 0,00</dd>
+
+                <dt>Lazer</dt>
+                <dd id="lazer">R$ 0,00</dd>
+
+                <dt>Transporte</dt>
+                <dd id="transporte">R$ 0,00</dd>
+
+                <dt>Outros</dt>
+                <dd id="outros">R$ 0,00</dd>
+            </dl>
+
+            <p>
+                <strong>Total de gastos:</strong>
+                <output id="total" aria-live="polite">R$ 0,00</output>
+            </p>
+        </section>
+    </main>    
 </body>
 </html>

@@ -21,7 +21,7 @@ formulario.addEventListener("submit", (evento) => {
     const categoriaInformada = formulario.elements.categoria.value;
 
     if(valorNegativo(valorInformado)){
-        alert("Valor inválido. O valor nao pode ser negartivo.");
+        alert("Valor inválido. O valor nao pode ser negativo.");
         return;
     }
 
@@ -31,7 +31,7 @@ formulario.addEventListener("submit", (evento) => {
         alert("Categoria não encontrada.");
         return;
     }
-    
+
     categoria.adicionarValor(valorInformado);    
     
     atualizarInterface(gastosPorCategoria);

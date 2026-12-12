@@ -28,6 +28,9 @@ export class ListaGastosPorCategoria {
     constructor(...categorias){
         this.#categorias = categorias;
     }    
+    get categorias(){
+        return this.#categorias;
+    }
     obterCategoriaPorNome(nome){
         //Programação funcional
         return this.#categorias.find((categoria) => categoria.nome === nome);

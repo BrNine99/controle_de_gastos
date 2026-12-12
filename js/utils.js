@@ -1,9 +1,21 @@
 
 //Funções utilitárias
-export const obterElemento = (id) => document.getElementById(id);
+const obterElemento = (id) => document.getElementById(id);
+
+const formataMoeda = (valor) => valor.toFixed(2).replace('.', ',');
 
 export const valorNegativo = (valor) => valor < 0;
 
-export const formataMoeda = (valor) => valor.toFixed(2).replace('.', ',');
+export const atualizarInterface = (gastosPorCategoria) => {
 
-export const limparCampos = () => obterElemento('valor').value = '';
+    const categorias = gastosPorCategoria.categorias;
+
+    categorias.forEach(({nome, valor}) => {
+        const elemento = obterElemento(nome);
+        elemento.textContent = `${nome}: R$ ${formataMoeda(valor)}`
+        
+    });
+
+    const elementoTotal = obterElemento("total");
+    elementoTotal.textContent = `R$ ${formataMoeda(gastosPorCategoria.obterTotal())}`
+}

@@ -17,7 +17,7 @@ export class Categoria {
     }
 
     //Manipulação de estado
-    adiconarValor(valor){
+    adicionarValor(valor){
         this.#valor += parseFloat(valor);
     }
 }

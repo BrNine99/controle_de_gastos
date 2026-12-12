@@ -5,10 +5,10 @@ import { valorNegativo, atualizarInterface } from "./utils.js";
 
 //POO
 const gastosPorCategoria = new ListaGastosPorCategoria(
-    new Categoria("Alimentação"),
-    new Categoria("Lazer"),
-    new Categoria("Transporte"),
-    new Categoria("Outros")
+    new Categoria("alimentacao"),
+    new Categoria("lazer"),
+    new Categoria("transporte"),
+    new Categoria("outros")
 );
 
 //Manipulação do DOM
@@ -26,6 +26,12 @@ formulario.addEventListener("submit", (evento) => {
     }
 
     const categoria = gastosPorCategoria.obterCategoriaPorNome(categoriaInformada);
+
+    if (!categoria) {
+        alert("Categoria não encontrada.");
+        return;
+    }
+    
     categoria.adicionarValor(valorInformado);    
     
     atualizarInterface(gastosPorCategoria);

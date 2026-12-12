@@ -12,7 +12,7 @@ export const atualizarInterface = (gastosPorCategoria) => {
 
     categorias.forEach(({nome, valor}) => {
         const elemento = obterElemento(nome);
-        elemento.textContent = `${nome}: R$ ${formataMoeda(valor)}`
+       elemento.textContent = `R$ ${formataMoeda(valor)}`;
         
     });
 

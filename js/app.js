@@ -1,10 +1,11 @@
+
 //Modularização (ES Modules)
-import { Categoria } from "./class";
+import { Categoria, ListaGastosPorCategoria } from "./class.js";
 
 //POO
-const matrizGastos = [
+const gastosPorCategoria = new ListaGastosPorCategoria(
     new Categoria("Alimentação"),
     new Categoria("Lazer"),
     new Categoria("Transporte"),
     new Categoria("Outros")
-];
+);

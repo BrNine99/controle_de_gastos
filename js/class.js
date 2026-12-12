@@ -21,3 +21,18 @@ export class Categoria {
         this.#valor += parseFloat(valor);
     }
 }
+
+export class ListaGastosPorCategoria {
+    #categorias;
+    //Rest Operator
+    constructor(...categorias){
+        this.#categorias = categorias;
+    }    
+    obterCategoriaPorNome(nome){
+        //Programação funcional
+        return this.#categorias.find((categoria) => categoria.nome === nome);
+    }
+    obterTotal() {
+        return this.#categorias.reduce((total, categoria) => total + categoria.valor, 0);
+    }
+}
